@@ -25,7 +25,14 @@ export function LandingNav({ signUpHref, anchorBase = "" }: { signUpHref: string
         <div className="ml-auto flex items-center gap-2">
           <Link href="/guides" className="rounded-full px-3 py-2 text-sm font-bold text-ink no-underline hover:bg-white lg:hidden">Guides</Link>
           <a href={`${anchorBase}#signin`} className="rounded-full px-4 py-2 text-sm font-bold text-ink no-underline hover:bg-white">Sign in</a>
-          <Link href={signUpHref} className="rounded-full bg-ink px-4 py-2 text-sm font-bold text-white no-underline shadow-[0_8px_20px_-8px_rgba(20,33,61,.6)] transition hover:-translate-y-px">Request access</Link>
+          {/* Hidden below sm, same convention as Header.tsx/StudyHeader.tsx's
+              equivalent button — with all three of Guides/Sign in/Request
+              access always visible and nothing here wrapping, a narrow-enough
+              screen (e.g. a folded Galaxy Z Fold's cover display, ~344-374px)
+              doesn't have room for all three, and Sign in — the one that must
+              always be reachable — either overflows past the visible edge or
+              gets clipped depending on the browser. */}
+          <Link href={signUpHref} className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-white no-underline shadow-[0_8px_20px_-8px_rgba(20,33,61,.6)] transition hover:-translate-y-px sm:inline-flex">Request access</Link>
         </div>
       </div>
     </header>
