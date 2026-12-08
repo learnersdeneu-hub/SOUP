@@ -96,7 +96,14 @@ export function StudyHeader({ current, signedIn, fullName, unreadCount = 0 }: { 
         ) : (
           <div className="flex items-center gap-2">
             <Link href="/sign-in" className="rounded-full px-4 py-2 text-sm font-semibold text-ink no-underline hover:bg-paper">Sign In</Link>
-            <Link href="/sign-up" className="rounded-full border border-hair px-4 py-2 text-sm font-semibold text-ink no-underline">Request Access</Link>
+            {/* Hidden below sm, same as Header.tsx's equivalent button — on
+                a narrow-enough screen (e.g. a folded Galaxy Z Fold's cover
+                display, ~344-374px) logo + hamburger + both buttons together
+                don't fit this row, which has no wrap of its own, and Sign In
+                either overflows past the visible edge or gets clipped
+                depending on the browser. Request Access is the one that can
+                go; Sign In must always be reachable. */}
+            <Link href="/sign-up" className="hidden rounded-full border border-hair px-4 py-2 text-sm font-semibold text-ink no-underline sm:inline-flex">Request Access</Link>
           </div>
         )}
         </div>
